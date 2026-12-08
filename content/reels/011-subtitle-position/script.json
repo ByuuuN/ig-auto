@@ -1,0 +1,82 @@
+{
+  "id": "011-subtitle-position",
+  "slides": "011-subtitle-position",
+  "speaker": 3,
+  "speaker_name": "ずんだもん",
+  "speed": 1.2,
+  "bgm": {
+    "file": "_shared/bgm/maou_bgm_cyber36.mp3",
+    "volume": 0.08
+  },
+  "character": {
+    "body": "_shared/zundamon-body.png",
+    "mouth": [
+      "_shared/zundamon-mouth-0.png",
+      "_shared/zundamon-mouth-1.png",
+      "_shared/zundamon-mouth-2.png"
+    ],
+    "eye": [
+      "_shared/zundamon-eye-0.png",
+      "_shared/zundamon-eye-1.png"
+    ],
+    "width": 500,
+    "bob": 10,
+    "x": "20",
+    "enter": "left"
+  },
+  "scenes": [
+    {
+      "kind": "slide",
+      "slide": 1,
+      "lines": [
+        {
+          "text": "リールの字幕が、右のボタンと\nキャプションに隠れていたのだ",
+          "yomi": "リールの字幕が、右のボタンと、キャプションに、隠れていたのだ。"
+        },
+        {
+          "text": "音源の表示には、\n被っていなかったのだ",
+          "yomi": "音源の表示には、被っていなかったのだ。"
+        }
+      ]
+    },
+    {
+      "kind": "slide",
+      "slide": 2,
+      "lines": [
+        {
+          "text": "Claudeに下書きをさせて、\n**自分の目**で確認したのだ",
+          "yomi": "クロードに下書きをさせて、自分の目で、確認したのだ。"
+        },
+        {
+          "text": "これを**何度か**繰り返したのだ。\n数値の計算はしていないのだ",
+          "yomi": "これを、何度か、繰り返したのだ。数値の計算は、していないのだ。"
+        }
+      ]
+    },
+    {
+      "kind": "slide",
+      "slide": 3,
+      "lines": [
+        {
+          "text": "今は、ボタンにも\nキャプションにも被らないのだ",
+          "yomi": "今は、ボタンにも、キャプションにも、被らないのだ。"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "title": "あなたの\n字幕は\n隠れていませんか？",
+      "note": "自分のスマホで確かめてみてほしいのだ",
+      "lines": [
+        {
+          "text": "あなたのリールの字幕、\nボタンの下に**隠れて**ないのだ？",
+          "yomi": "あなたのリールの字幕、ボタンの下に、隠れてないのだ？"
+        },
+        {
+          "text": "自分のスマホで、\n確かめてみてほしいのだ",
+          "yomi": "自分のスマホで、確かめてみてほしいのだ。"
+        }
+      ]
+    }
+  ]
+}
