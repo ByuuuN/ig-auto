@@ -11,6 +11,8 @@
 //     steps … [{ type: "cmd" | "out" | "ok", text: "…", at: 秒 }]
 //             at を書かなければシーンの長さを等分して順に出す
 //   scenes[].mouthClosed = true … そのシーンだけ口を閉じたままにする（口パクとの見比べ用）
+//   kind: "clip"  … 画面の録画をそのまま見せる。clip に動画ファイルを書く
+//                   （台本からの相対パス。スライドと同じ枠に収め、短ければ繰り返す。音は使わない）
 //   character     … 立ち絵の画像。喋っているあいだ、ゆっくり上下に揺れる
 //   bgm           … { file, volume }。尺に合わせて繰り返し、前後 1.5 秒で出入りする
 //                   （volume の既定は 0.08。ナレーションを 1 としたときの相対値）
@@ -214,7 +216,10 @@ const ffmpeg = (args) => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...
 async function main() {
   const frames = [];
   for (const scene of script.scenes) {
-    if (scene.kind === 'terminal') {
+    if (scene.kind === 'clip') {
+      // 背景は 1 枚。その上に録画を、スライドと同じ位置・大きさで重ねる
+      scene.base = frames.push({ kind: 'bg' });
+    } else if (scene.kind === 'terminal') {
       // 背景は 1 枚。その上に「ここまで打った」画面を段階ごとに重ねる
       scene.base = frames.push({ kind: 'bg' });
       scene.stepFrames = scene.steps.map((_, i) =>
@@ -269,9 +274,21 @@ async function main() {
     const stepAt = (i) => (i >= steps.length ? t : steps[i].at ?? (t * i) / steps.length);
     const terms = (scene.stepFrames || []).map((frame, i) => ({ frame, start: stepAt(i), end: stepAt(i + 1) }));
 
+    // 録画（kind: "clip"）。ファイルが尺より短ければ繰り返す
+    const clipFile = scene.kind === 'clip'
+      ? (() => {
+          const f = resolve(dir, '..', scene.clip);
+          if (!existsSync(f)) throw new Error(`録画が見つかりません: ${f}`);
+          return f;
+        })()
+      : null;
+    const extra = clipFile ? 1 : 0;
+    const OV = terms.length + extra; // 背景の上に重ねた入力の数
+
     const n = Math.round(t * FPS);
     const inputs = ['-framerate', String(FPS), '-loop', '1', '-t', t.toFixed(3), '-i', join(work, `f${scene.base}.png`)];
     for (const tm of terms) inputs.push('-framerate', String(FPS), '-loop', '1', '-t', t.toFixed(3), '-i', join(work, `f${tm.frame}.png`));
+    if (clipFile) inputs.push('-stream_loop', '-1', '-t', t.toFixed(3), '-i', clipFile);
     for (const c of cues) inputs.push('-framerate', String(FPS), '-loop', '1', '-t', t.toFixed(3), '-i', join(work, `f${c.frame}.png`));
     for (const f of charaFiles) inputs.push('-framerate', String(FPS), '-loop', '1', '-t', t.toFixed(3), '-i', f);
     inputs.push('-i', audio);
@@ -284,9 +301,16 @@ async function main() {
       filter += `;[${last}][${i + 1}:v]overlay=enable='between(t,${tm.start.toFixed(3)},${tm.end.toFixed(3)})'[t${i}]`;
       last = `t${i}`;
     });
+    // 録画はスライドと同じ枠（左 30・上 250・幅 1020・高さ 820）に収めて中央に置く
+    if (clipFile) {
+      filter += `;[${terms.length + 1}:v]fps=${FPS},scale=1020:820:force_original_aspect_ratio=decrease,setsar=1[clip]`;
+      filter += `;[${last}][clip]overlay=x='30+(1020-overlay_w)/2':y='250+(820-overlay_h)/2'[cl]`;
+      last = 'cl';
+    }
+
     // 立ち絵はスライドの上・字幕の下に重ねる（字幕が隠れないように）
     if (chara) {
-      const base = terms.length + cues.length + 1;
+      const base = OV + cues.length + 1;
       const { width = 620, bob = 10, x = '-90', enter = false } = C;
       // 喋っているあいだ、ゆっくり上下に揺れる。最初のシーンでは画面の外から入ってくる
       // （enter: 'left' なら左から、true なら右から）
@@ -320,12 +344,12 @@ async function main() {
       last = 'v0';
     }
     cues.forEach((c, i) => {
-      filter += `;[${last}][${terms.length + i + 1}:v]overlay=enable='between(t,${c.start.toFixed(3)},${c.end.toFixed(3)})'[s${i}]`;
+      filter += `;[${last}][${OV + i + 1}:v]overlay=enable='between(t,${c.start.toFixed(3)},${c.end.toFixed(3)})'[s${i}]`;
       last = `s${i}`;
     });
 
     const seg = join(work, `seg${si}.mp4`);
-    ffmpeg([...inputs, '-filter_complex', filter, '-map', `[${last}]`, '-map', `${terms.length + cues.length + charaFiles.length + 1}:a`,
+    ffmpeg([...inputs, '-filter_complex', filter, '-map', `[${last}]`, '-map', `${OV + cues.length + charaFiles.length + 1}:a`,
       '-t', t.toFixed(3), '-r', String(FPS), '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
       '-c:a', 'aac', '-ar', '44100', '-ac', '2', '-b:a', '128k', seg]);
     list.push(`file '${seg.replace(/\\/g, '/')}'`);
