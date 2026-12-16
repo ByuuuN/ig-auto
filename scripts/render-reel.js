@@ -125,8 +125,8 @@ function framesHtml(frames) {
       font-size: 92px; font-weight: 900; line-height: 1.35; letter-spacing: -.01em; white-space: pre-line; }
     .text .hooknote { position: absolute; left: 70px; right: 70px; top: 860px; text-align: center;
       font-size: 40px; font-weight: 700; color: #ff5c35; white-space: pre-line; }
-    .clipnote { position: absolute; left: 70px; right: 70px; top: 300px; text-align: center;
-      font-size: 40px; font-weight: 700; color: #ff5c35; white-space: pre-line; }
+    .clipnote { position: absolute; left: 70px; right: 70px; top: 250px; text-align: center;
+      font-size: 38px; font-weight: 700; color: #ff5c35; white-space: pre-line; line-height: 1.35; }
     /* コマンドを打っている画面。スライドと同じ場所に置く */
     .term { background: transparent; }
     .term .win { position: absolute; left: 30px; top: 250px; width: 1020px; height: 775px;
@@ -306,8 +306,11 @@ async function main() {
     });
     // 録画はスライドと同じ枠（左 30・上 250・幅 1020・高さ 820）に収めて中央に置く
     if (clipFile) {
-      filter += `;[${terms.length + 1}:v]fps=${FPS},scale=1020:820:force_original_aspect_ratio=decrease,setsar=1[clip]`;
-      filter += `;[${last}][clip]overlay=x='30+(1020-overlay_w)/2':y='250+(820-overlay_h)/2'[cl]`;
+      // 注記を出すシーンは、録画を下に寄せて上に注記の場所を空ける
+      const clipTop = scene.note ? 380 : 250;
+      const clipH = scene.note ? 690 : 820;
+      filter += `;[${terms.length + 1}:v]fps=${FPS},scale=1020:${clipH}:force_original_aspect_ratio=decrease,setsar=1[clip]`;
+      filter += `;[${last}][clip]overlay=x='30+(1020-overlay_w)/2':y='${clipTop}+(${clipH}-overlay_h)/2'[cl]`;
       last = 'cl';
     }
 

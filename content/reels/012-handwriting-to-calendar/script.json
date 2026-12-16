@@ -26,7 +26,7 @@
   "scenes": [
     {
       "kind": "clip",
-      "clip": "012-handwriting-to-calendar/clips/1-memo.mp4",
+      "clip": "012-handwriting-to-calendar/clips/A-send.mp4",
       "lines": [
         {
           "text": "この見本は\n**生成AI**で作ったのだ",
@@ -41,18 +41,12 @@
     },
     {
       "kind": "clip",
-      "clip": "012-handwriting-to-calendar/clips/2-read.mp4",
+      "clip": "012-handwriting-to-calendar/clips/B-register.mp4",
       "lines": [
         {
           "text": "**読み取りの自信度**も出て\n結果まで数十秒ほどなのだ",
           "yomi": "読み取りの自信度も、出て、結果まで、数十秒ほどなのだ。"
-        }
-      ]
-    },
-    {
-      "kind": "clip",
-      "clip": "012-handwriting-to-calendar/clips/3-done.mp4",
-      "lines": [
+        },
         {
           "text": "「登録」を押すと\n**登録済み**と出るのだ",
           "yomi": "登録を押すと、登録済みと、出るのだ。"
@@ -61,14 +55,14 @@
     },
     {
       "kind": "clip",
-      "clip": "012-handwriting-to-calendar/clips/4-calendar.mp4",
+      "clip": "012-handwriting-to-calendar/clips/C-calendar.mp4",
       "lines": [
         {
           "text": "カレンダーを開くと\n**予定ができている**のだ",
           "yomi": "カレンダーを開くと、予定が、できているのだ。"
         },
         {
-          "text": "普段の手書きのメモでは／4件ほど登録して使えているのだ",
+          "text": "普段の手書きのメモでは\n4件ほど登録して使えているのだ",
           "yomi": "ふだんの手書きのメモでは、よんけんほど登録して、使えているのだ。"
         }
       ]
