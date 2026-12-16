@@ -26,18 +26,24 @@
   "scenes": [
     {
       "kind": "clip",
-      "clip": "012-handwriting-to-calendar/clips/A-send.mp4",
+      "clip": "012-handwriting-to-calendar/clips/A1-send.mp4",
+      "note": "この予約票は生成AIで作った見本です\n（実在の予約ではありません）",
       "lines": [
         {
           "text": "この見本は\n**生成AI**で作ったのだ",
           "yomi": "この見本は、生成エーアイで、作ったのだ。"
-        },
-        {
-          "text": "普段は手書きのメモで\n問題なく使えているのだ",
-          "yomi": "普段は、手書きのメモで、問題なく、使えているのだ。"
         }
-      ],
-      "note": "この予約票は生成AIで作った見本です\n（実在の予約ではありません）"
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "012-handwriting-to-calendar/clips/A2-received.mp4",
+      "lines": [
+        {
+          "text": "送るとボットが受け取って\n**マークがつく**のだ",
+          "yomi": "送ると、ボットが受け取って、マークが、つくのだ。"
+        }
+      ]
     },
     {
       "kind": "clip",
