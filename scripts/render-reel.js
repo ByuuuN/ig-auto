@@ -13,6 +13,7 @@
 //   scenes[].mouthClosed = true … そのシーンだけ口を閉じたままにする（口パクとの見比べ用）
 //   kind: "clip"  … 画面の録画をそのまま見せる。clip に動画ファイルを書く
 //                   （台本からの相対パス。スライドと同じ枠に収め、短ければ繰り返す。音は使わない）
+//   scenes[].note … clip シーンで録画の上に出す注記（橙色の文字）
 //   character     … 立ち絵の画像。喋っているあいだ、ゆっくり上下に揺れる
 //   bgm           … { file, volume }。尺に合わせて繰り返し、前後 1.5 秒で出入りする
 //                   （volume の既定は 0.08。ナレーションを 1 としたときの相対値）
@@ -98,7 +99,7 @@ function framesHtml(frames) {
   const body = frames.map((f) => {
     if (f.kind === 'sub') return `<section class="f sub"><div class="band">${mark(f.text)}</div></section>`;
     if (f.kind === 'text') return `<section class="f base text"><div class="hook">${esc(f.title)}</div>${f.note ? `<div class="hooknote">${esc(f.note)}</div>` : ''}${credit()}</section>`;
-    if (f.kind === 'bg') return `<section class="f base">${credit()}</section>`;
+    if (f.kind === 'bg') return `<section class="f base">${credit()}${f.note ? `<div class="clipnote">${esc(f.note)}</div>` : ''}</section>`;
     if (f.kind === 'term') {
       const lines = f.steps.map((s) =>
         `<div class="ln ${s.type || 'out'}">${s.type === 'cmd' ? '<b>&gt;</b> ' : ''}${esc(s.text)}</div>`).join('');
@@ -123,6 +124,8 @@ function framesHtml(frames) {
     .text .hook { position: absolute; left: 60px; right: 60px; top: 380px; text-align: center;
       font-size: 92px; font-weight: 900; line-height: 1.35; letter-spacing: -.01em; white-space: pre-line; }
     .text .hooknote { position: absolute; left: 70px; right: 70px; top: 860px; text-align: center;
+      font-size: 40px; font-weight: 700; color: #ff5c35; white-space: pre-line; }
+    .clipnote { position: absolute; left: 70px; right: 70px; top: 300px; text-align: center;
       font-size: 40px; font-weight: 700; color: #ff5c35; white-space: pre-line; }
     /* コマンドを打っている画面。スライドと同じ場所に置く */
     .term { background: transparent; }
@@ -218,7 +221,7 @@ async function main() {
   for (const scene of script.scenes) {
     if (scene.kind === 'clip') {
       // 背景は 1 枚。その上に録画を、スライドと同じ位置・大きさで重ねる
-      scene.base = frames.push({ kind: 'bg' });
+      scene.base = frames.push({ kind: 'bg', note: scene.note });
     } else if (scene.kind === 'terminal') {
       // 背景は 1 枚。その上に「ここまで打った」画面を段階ごとに重ねる
       scene.base = frames.push({ kind: 'bg' });

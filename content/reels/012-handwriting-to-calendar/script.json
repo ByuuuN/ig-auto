@@ -1,0 +1,91 @@
+{
+  "id": "012-handwriting-to-calendar",
+  "speaker": 3,
+  "speaker_name": "ずんだもん",
+  "speed": 1.2,
+  "bgm": {
+    "file": "_shared/bgm/maou_bgm_cyber36.mp3",
+    "volume": 0.08
+  },
+  "character": {
+    "body": "_shared/zundamon-body.png",
+    "mouth": [
+      "_shared/zundamon-mouth-0.png",
+      "_shared/zundamon-mouth-1.png",
+      "_shared/zundamon-mouth-2.png"
+    ],
+    "eye": [
+      "_shared/zundamon-eye-0.png",
+      "_shared/zundamon-eye-1.png"
+    ],
+    "width": 500,
+    "bob": 10,
+    "x": "20",
+    "enter": "left"
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "012-handwriting-to-calendar/clips/1-memo.mp4",
+      "lines": [
+        {
+          "text": "この見本は\n**生成AI**で作ったのだ",
+          "yomi": "この見本は、生成エーアイで、作ったのだ。"
+        },
+        {
+          "text": "普段は手書きのメモで\n問題なく使えているのだ",
+          "yomi": "普段は、手書きのメモで、問題なく、使えているのだ。"
+        }
+      ],
+      "note": "この予約票は生成AIで作った見本です\n（実在の予約ではありません）"
+    },
+    {
+      "kind": "clip",
+      "clip": "012-handwriting-to-calendar/clips/2-read.mp4",
+      "lines": [
+        {
+          "text": "**読み取りの自信度**も出て\n結果まで数十秒ほどなのだ",
+          "yomi": "読み取りの自信度も、出て、結果まで、数十秒ほどなのだ。"
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "012-handwriting-to-calendar/clips/3-done.mp4",
+      "lines": [
+        {
+          "text": "「登録」を押すと\n**登録済み**と出るのだ",
+          "yomi": "登録を押すと、登録済みと、出るのだ。"
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "012-handwriting-to-calendar/clips/4-calendar.mp4",
+      "lines": [
+        {
+          "text": "カレンダーを開くと\n**予定ができている**のだ",
+          "yomi": "カレンダーを開くと、予定が、できているのだ。"
+        },
+        {
+          "text": "普段の手書きのメモでは／4件ほど登録して使えているのだ",
+          "yomi": "ふだんの手書きのメモでは、よんけんほど登録して、使えているのだ。"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "title": "画像を\nAIに送るとき\nの注意",
+      "lines": [
+        {
+          "text": "AIに画像を送ると、無料枠では\nサービス改善に使われる場合があるのだ",
+          "yomi": "エーアイに画像を送ると、無料枠では、サービス改善に、使われる場合があるのだ。"
+        },
+        {
+          "text": "見せたくない紙は\n送る前に考えるのだ",
+          "yomi": "見せたくない紙は、送る前に、考えるのだ。"
+        }
+      ]
+    }
+  ]
+}
