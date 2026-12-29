@@ -1,0 +1,114 @@
+{
+  "id": "013-uranai-site",
+  "speaker": 3,
+  "speaker_name": "ずんだもん",
+  "speed": 1.2,
+  "bgm": {
+    "file": "_shared/bgm/maou_bgm_cyber36.mp3",
+    "volume": 0.08
+  },
+  "character": {
+    "body": "_shared/zundamon-body.png",
+    "mouth": [
+      "_shared/zundamon-mouth-0.png",
+      "_shared/zundamon-mouth-1.png",
+      "_shared/zundamon-mouth-2.png"
+    ],
+    "eye": [
+      "_shared/zundamon-eye-0.png",
+      "_shared/zundamon-eye-1.png"
+    ],
+    "width": 500,
+    "bob": 10,
+    "x": "20",
+    "enter": "left"
+  },
+  "scenes": [
+    {
+      "kind": "clip",
+      "clip": "013-uranai-site/clips/A-top.mp4",
+      "lines": [
+        {
+          "text": "AIで\n**占いサイト**を作ったのだ",
+          "yomi": "エーアイで、占いサイトを、作ったのだ。"
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "013-uranai-site/clips/B-input.mp4",
+      "lines": [
+        {
+          "text": "入れるのは\n**生年月日と見る年**だけなのだ",
+          "yomi": "入れるのは、せいねんがっぴと、見る年だけなのだ。"
+        },
+        {
+          "text": "でもAIは\n**一文字も占っていない**のだ",
+          "yomi": "でも、エーアイは、ひともじも、うらなっていないのだ。"
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "013-uranai-site/clips/C-result.mp4",
+      "lines": [
+        {
+          "text": "その年の運勢と\n**吉方位**が出るのだ",
+          "yomi": "その年の運勢と、きっぽういが、出るのだ。"
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "013-uranai-site/clips/D-month.mp4",
+      "lines": [
+        {
+          "text": "**月ごと**の運勢も\n出てくるのだ",
+          "yomi": "つきごとの運勢も、出てくるのだ。"
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "013-uranai-site/clips/E-days.mp4",
+      "lines": [
+        {
+          "text": "吉日は\n**暦から計算**しているのだ",
+          "yomi": "きちじつは、こよみから、けいさんしているのだ。"
+        }
+      ]
+    },
+    {
+      "kind": "clip",
+      "clip": "013-uranai-site/clips/F-basis.mp4",
+      "lines": [
+        {
+          "text": "節入り日は\n**太陽の位置**から計算なのだ",
+          "yomi": "せついりびは、たいようのいちから、けいさんなのだ。"
+        },
+        {
+          "text": "**計算の根拠も全部**\nページに載せたのだ",
+          "yomi": "けいさんのこんきょも、ぜんぶ、ページに、のせたのだ。"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "title": "AIが作ったのは\n占いではなく\n計算する仕組み",
+      "lines": [
+        {
+          "text": "決まったルールを\n**式にしただけ**なのだ",
+          "yomi": "決まったルールを、しきに、しただけなのだ。"
+        },
+        {
+          "text": "同じ生年月日と年なら\n**何度でも同じ結果**なのだ",
+          "yomi": "同じ、せいねんがっぴと年なら、なんどでも、同じ結果なのだ。"
+        },
+        {
+          "text": "占いは娯楽で\n**科学的な根拠はない**のだ",
+          "yomi": "占いは、ごらくで、科学的な根拠は、ないのだ。"
+        }
+      ]
+    }
+  ]
+}
